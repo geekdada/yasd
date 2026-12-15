@@ -113,4 +113,9 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Shadcn primitives draw their own focus-visible ring; silence Arc's global outline on them. */
+  [data-slot] {
+    --focus-outline: transparent;
+  }
 }
