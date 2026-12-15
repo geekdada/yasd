@@ -261,7 +261,9 @@
     "rule": "规则",
     "proxy": "全局代理",
     "direct": "直连",
-    "ip_check": "IP 检测"
+    "ip_check": "IP 检测",
+    "dns_delay": "DNS 延迟",
+    "test_dns_delay": "测试 DNS 延迟"
   },
   "geoip": {
     "lookup_failed": "查询失败",

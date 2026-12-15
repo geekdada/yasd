@@ -261,7 +261,9 @@
     "rule": "Rule",
     "proxy": "Global Proxy",
     "direct": "Direct",
-    "ip_check": "IP Check"
+    "ip_check": "IP Check",
+    "dns_delay": "DNS Delay",
+    "test_dns_delay": "Test DNS delay"
   },
   "geoip": {
     "lookup_failed": "Lookup failed",

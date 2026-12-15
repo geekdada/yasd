@@ -14,6 +14,7 @@ import { useOutbound } from '@/data/outbound'
 import { isRunInSurge } from '@/utils'
 import fetcher from '@/utils/fetcher'
 
+import DnsDelay from './DnsDelay'
 import IpCheck from './IpCheck'
 
 export default function OutboundMode() {
@@ -64,6 +65,9 @@ export default function OutboundMode() {
           <IpCheck mode={data?.mode} />
         </DataRow>
       )}
+      <DataRow>
+        <DnsDelay />
+      </DataRow>
     </DataGroup>
   )
 }

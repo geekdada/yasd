@@ -126,4 +126,73 @@ describe('outbound mode control', () => {
     await waitFor(() => expect(control.hasAttribute('disabled')).toBe(false))
     expect(control.textContent).toBe('outbound.rule')
   })
+
+  it('shows "-" before testing and formats the dns delay in ms after testing', async () => {
+    vi.mocked(fetcher).mockImplementation(async (request) => {
+      if (request.url === '/test/dns_delay') return { delay: 0.001934 }
+      return { mode: 'rule' }
+    })
+    render(
+      <SWRConfig value={{ provider: () => new Map() }}>
+        <OutboundMode />
+      </SWRConfig>,
+    )
+    expect(screen.getByText('outbound.dns_delay')).toBeTruthy()
+    expect(screen.getByText('-')).toBeTruthy()
+
+    const button = screen.getByRole('button', {
+      name: 'outbound.test_dns_delay',
+    })
+    fireEvent.click(button)
+
+    await waitFor(() => expect(screen.getByText('2ms')).toBeTruthy())
+    expect(fetcher).toHaveBeenCalledWith({
+      url: '/test/dns_delay',
+      method: 'POST',
+      timeout: 15_000,
+    })
+  })
+
+  it('displays 0ms when the api returns zero delay', async () => {
+    vi.mocked(fetcher).mockImplementation(async (request) => {
+      if (request.url === '/test/dns_delay') return { delay: 0 }
+      return { mode: 'rule' }
+    })
+    render(
+      <SWRConfig value={{ provider: () => new Map() }}>
+        <OutboundMode />
+      </SWRConfig>,
+    )
+    fireEvent.click(
+      screen.getByRole('button', { name: 'outbound.test_dns_delay' }),
+    )
+    await waitFor(() => expect(screen.getByText('0ms')).toBeTruthy())
+  })
+
+  it('keeps "-" and re-enables the button when dns delay test fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.mocked(fetcher).mockImplementation(async (request) => {
+      if (request.url === '/test/dns_delay') throw new Error('Network error')
+      return { mode: 'rule' }
+    })
+    render(
+      <SWRConfig value={{ provider: () => new Map() }}>
+        <OutboundMode />
+      </SWRConfig>,
+    )
+    const button = screen.getByRole('button', {
+      name: 'outbound.test_dns_delay',
+    })
+    fireEvent.click(button)
+
+    await waitFor(() =>
+      expect(fetcher).toHaveBeenCalledWith({
+        url: '/test/dns_delay',
+        method: 'POST',
+        timeout: 15_000,
+      }),
+    )
+    await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
+    expect(screen.getByText('-')).toBeTruthy()
+  })
 })
