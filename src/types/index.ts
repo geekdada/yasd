@@ -111,9 +111,29 @@ export interface Capability {
   enabled: boolean
 }
 
+export type ModuleType = 'internal' | 'local' | 'installed'
+
+export interface ModuleInfo {
+  name: string
+  enabled: boolean
+  type?: ModuleType | (string & {})
+  description?: string | null
+  category?: string | null
+  path?: string
+  header?: Record<string, string>
+  arguments?: Array<unknown>
+  'updated-at'?: number | null
+  sections?: Record<string, number>
+}
+
+export interface ModuleDetail extends ModuleInfo {
+  text?: string
+}
+
 export interface Modules {
   enabled: Array<string>
   available: Array<string>
+  modules?: Array<ModuleInfo>
 }
 
 export type ExternalResourceType =
