@@ -18,7 +18,11 @@ export const isVersionSupported = (
     return false
   }
 
-  const minimumVersion = requirements[platform]
+  // Surge tvOS shares iOS feature parity and version numbers unless explicitly overridden.
+  const minimumVersion =
+    platform === 'tvos' && requirements.tvos === undefined
+      ? requirements.ios
+      : requirements[platform]
 
   return Boolean(
     minimumVersion && gte(platformVersion, parseVersion(minimumVersion)),
