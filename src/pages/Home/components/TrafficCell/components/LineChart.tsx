@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Line } from 'react-chartjs-2'
 import { css } from '@emotion/react'
 import {
@@ -12,10 +12,11 @@ import {
 } from 'chart.js'
 import set from 'lodash-es/set'
 
+import { useTheme } from '@/components/ThemeProvider'
 import { useTrafficHistory } from '@/store'
 import { DataPoint } from '@/types'
 
-import { chartStyles, commonChartOptions } from '../chart-config'
+import { chartStyles, getChartOptions } from '../chart-config'
 import { CHART_SIZE } from '../constants'
 
 Chart.register(
@@ -28,6 +29,13 @@ Chart.register(
 )
 
 const LineChart: React.FC = () => {
+  const { theme } = useTheme()
+  const isDark =
+    theme === 'dark' ||
+    (theme === 'system' &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches)
+  const chartOptions = useMemo(() => getChartOptions(isDark), [isDark])
   const trafficHistory = useTrafficHistory()
   const chartRef = useRef<Chart<'line'> | null>(null)
   const lastRevisionRef = useRef(trafficHistory.revision)
@@ -98,7 +106,7 @@ const LineChart: React.FC = () => {
             },
           ],
         }}
-        options={commonChartOptions}
+        options={chartOptions}
         updateMode="default"
       />
     </div>

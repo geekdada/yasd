@@ -352,7 +352,7 @@ export const Component: React.FC = () => {
               {t('landing.history')}
             </TypographyH4>
 
-            <div className="bg-muted divide-y divide-gray-200 rounded-xl overflow-hidden">
+            <div className="bg-muted border divide-y divide-border rounded-xl overflow-hidden">
               {history.map((profile) => {
                 return (
                   <div

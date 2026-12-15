@@ -76,7 +76,7 @@ const SetHostModal: React.FC = () => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="bg-gray-100 dark:bg-muted border divide-y divide-gray-200 dark:divide-black/20 rounded-xl overflow-hidden my-3">
+        <div className="bg-gray-100 dark:bg-muted border divide-y divide-border rounded-xl overflow-hidden my-3">
           {existingProfiles.map((profile) => {
             return (
               <div

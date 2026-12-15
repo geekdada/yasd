@@ -88,7 +88,7 @@ const DeviceItem = ({ device }: { device: DeviceInfo }): JSX.Element => {
 
             <div className="w-full overflow-hidden">
               <div className="truncate pr-5">{device.name}</div>
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-muted-foreground">
                 {device.displayIPAddress}
               </div>
             </div>

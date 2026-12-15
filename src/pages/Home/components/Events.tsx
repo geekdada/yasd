@@ -26,7 +26,7 @@ const Events: React.FC = () => {
       <TypographyH4 className="px-3 md:px-5">{t('home.events')}</TypographyH4>
 
       <div className="px-3 md:px-5 bg-muted rounded-xl border">
-        <div className="grid grid-cols-1 divide-y divide-gray-200 dark:divide-black/20">
+        <div className="grid grid-cols-1 divide-y divide-border">
           {events &&
             events.events.slice(0, 8).map((item) => {
               return (

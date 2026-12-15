@@ -397,8 +397,8 @@ const PolicyGroup: React.FC<PolicyGroupProps> = ({
     <div ref={targetRef}>
       <Card className="relative overflow-hidden">
         {isLoading ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-neutral-200/90">
-            <Loader2Icon className="text-neutral-600 h-8 w-8 animate-spin" />
+          <div className="absolute inset-0 flex items-center justify-center bg-neutral-200/90 dark:bg-black/70">
+            <Loader2Icon className="text-neutral-600 dark:text-neutral-300 h-8 w-8 animate-spin" />
           </div>
         ) : null}
 
