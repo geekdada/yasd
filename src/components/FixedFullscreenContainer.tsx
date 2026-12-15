@@ -1,8 +1,6 @@
 import React from 'react'
 import { css } from '@emotion/react'
 
-import { cn } from '@/utils/shadcn'
-
 const FixedFullscreenContainer: React.FC<{
   offsetBottom?: boolean
   children: React.ReactNode | React.ReactNode[]
@@ -15,17 +13,13 @@ const FixedFullscreenContainer: React.FC<{
 
   return (
     <div
-      className={cn('absolute top-0 bottom-0 h-full overflow-hidden')}
-      css={[
+      className="absolute inset-0 h-full overflow-hidden"
+      css={
         offsetBottom &&
-          css`
-            padding-bottom: env(safe-area-inset-bottom);
-          `,
         css`
-          left: 1px;
-          right: 1px;
-        `,
-      ]}
+          padding-bottom: env(safe-area-inset-bottom);
+        `
+      }
     >
       <div className="w-full h-full flex flex-col">{props.children}</div>
     </div>
