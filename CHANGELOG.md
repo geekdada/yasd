@@ -1,3 +1,28 @@
+# [3.4.0](https://github.com/geekdada/yasd/compare/v3.3.1...v3.4.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* **home:** fix ip check iframe height and theme ([87c77c8](https://github.com/geekdada/yasd/commit/87c77c8b51243378584ae8e06003d812ff30fe95))
+* **home:** tighten event list spacing ([8e6c19e](https://github.com/geekdada/yasd/commit/8e6c19eb2722ecdbcc96b410042507ef85e6438e))
+* **home:** use compact uppercase event chips ([71b294f](https://github.com/geekdada/yasd/commit/71b294f07fcbfd5a23b3c81aacfe126b1eb63ba3))
+* **layout:** remove 1px side gap in fullscreen ([c99efa8](https://github.com/geekdada/yasd/commit/c99efa8f2d75b94bab41d8fcf3c3093793102d31))
+* **policies:** center and shrink latency chips ([f2fb07f](https://github.com/geekdada/yasd/commit/f2fb07f97bdb7c37bc1da10d4fae54dd14b5cf19))
+* **profiles:** remove dark black select border ([ffd182c](https://github.com/geekdada/yasd/commit/ffd182c9d0c89a241086aed9a562549969fb0959))
+* **theme:** refine dark mode tokens and controls ([d14ce2c](https://github.com/geekdada/yasd/commit/d14ce2cb6c94ea58733261108f72276536a3f38f))
+* **ui:** adapt page components for dark mode ([ed09a2e](https://github.com/geekdada/yasd/commit/ed09a2e32addcb5d3518ccd5c1c584ec50b3321f))
+* **ui:** autofocus search and filter popovers ([50ba6e1](https://github.com/geekdada/yasd/commit/50ba6e1ba02829f89568bcd30dc6d8c70b1aca5d))
+* **ui:** fix theme toggle icon and focus outline ([389c3f1](https://github.com/geekdada/yasd/commit/389c3f1b94df733d1dc0610a94c18e303ab6155c))
+
+
+### Features
+
+* **data:** add module detail api hook and types ([e035c78](https://github.com/geekdada/yasd/commit/e035c78fb6547c84da63c636445f1012a506b5a3))
+* **dns:** add detail dialog for dns cache rows ([d3bf0f4](https://github.com/geekdada/yasd/commit/d3bf0f4e4f0217a980019000862c9c6a820a4e34))
+* **home:** add dns delay test row ([01c6939](https://github.com/geekdada/yasd/commit/01c6939212078bc6df7a52769ede5261d61ed852))
+* **home:** seed speed chart from traffic/speed ([7a7af8d](https://github.com/geekdada/yasd/commit/7a7af8d219ce4f30f1d11adc856b021d1f86312e))
+* **modules:** show metadata and detail dialog ([393cb13](https://github.com/geekdada/yasd/commit/393cb13618a3dd5413bc913a2f51ddc5ac5eabf0))
+
 ## [3.3.1](https://github.com/geekdada/yasd/compare/v3.3.0...v3.3.1) (2026-10-11)
 
 
