@@ -5,7 +5,7 @@ import type { ConnectorTraffic, DataPoint, Traffic } from '@/types'
 
 import type { PayloadAction } from '@reduxjs/toolkit'
 
-const HISTORY_SIZE = 60
+export const HISTORY_SIZE = 60
 
 export interface TrafficState {
   startTime?: number
@@ -18,6 +18,8 @@ export interface TrafficState {
   history: {
     down: DataPoint[]
     up: DataPoint[]
+    // Increments whenever history is replaced in bulk so charts reset instead of unshifting.
+    revision: number
   }
 }
 
@@ -36,6 +38,19 @@ const trafficSlice = createSlice({
     updateConnector(state, action: PayloadAction<Traffic['connector']>) {
       state.connector = action.payload
     },
+    setHistory(
+      state,
+      action: PayloadAction<{
+        down: DataPoint[]
+        up: DataPoint[]
+      }>,
+    ) {
+      state.history = {
+        down: action.payload.down,
+        up: action.payload.up,
+        revision: state.history.revision + 1,
+      }
+    },
     updateHistory(
       state,
       action: PayloadAction<{
@@ -46,6 +61,7 @@ const trafficSlice = createSlice({
       const history = {
         down: [...state.history.down],
         up: [...state.history.up],
+        revision: state.history.revision,
       }
 
       if (action.payload.down) {
@@ -65,12 +81,31 @@ const trafficSlice = createSlice({
       state.history = history
     },
     clear(state) {
-      Object.assign(state, getInitialState())
+      const nextRevision = state.history.revision + 1
+      Object.assign(state, getInitialState(nextRevision))
     },
   },
 })
 
-function getInitialState(): TrafficState {
+export function buildTrafficHistoryPoints(
+  samples: ReadonlyArray<number>,
+  now: number,
+): DataPoint[] {
+  const recent = samples.slice(-HISTORY_SIZE).reverse()
+  const result: DataPoint[] = []
+
+  for (let i = 0; i < HISTORY_SIZE; i++) {
+    const value = recent[i]
+    result.push({
+      x: now - i * 1000,
+      y: typeof value === 'number' && Number.isFinite(value) ? value : 0,
+    })
+  }
+
+  return result
+}
+
+function getInitialState(revision = 0): TrafficState {
   return {
     startTime: undefined,
     interface: {},
@@ -78,6 +113,7 @@ function getInitialState(): TrafficState {
     history: {
       down: getInitialTrafficHistory(),
       up: getInitialTrafficHistory(),
+      revision,
     },
   }
 }

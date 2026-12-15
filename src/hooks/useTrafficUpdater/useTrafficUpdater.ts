@@ -3,12 +3,16 @@ import { useLocation } from 'react-router'
 import dayjs from 'dayjs'
 
 import { useSplitView } from '@/hooks/useSplitView'
+import { useVersionSupport } from '@/hooks/useVersionSupport'
 import { useAppDispatch, useProfile } from '@/store'
-import { trafficActions } from '@/store/slices/traffic'
-import { ConnectorTraffic, Traffic } from '@/types'
+import {
+  buildTrafficHistoryPoints,
+  trafficActions,
+} from '@/store/slices/traffic'
+import { ConnectorTraffic, Traffic, TrafficSpeed } from '@/types'
 import fetcher from '@/utils/fetcher'
 
-import { REFRESH_RATE } from './constants'
+import { REFRESH_RATE, TRAFFIC_SPEED_MIN_VERSION } from './constants'
 import { useOnWindowFocus } from '../useOnWindowFocus'
 
 const useTrafficUpdater = () => {
@@ -16,6 +20,7 @@ const useTrafficUpdater = () => {
   const profile = useProfile()
   const location = useLocation()
   const isWindowFocused = useOnWindowFocus()
+  const isTrafficSpeedSupported = useVersionSupport(TRAFFIC_SPEED_MIN_VERSION)
 
   const { isSplitActive } = useSplitView()
 
@@ -26,11 +31,15 @@ const useTrafficUpdater = () => {
     isWindowFocused
 
   useEffect(() => {
-    if (profile === undefined) return
+    if (profile === undefined || !isInForeground) return
 
-    const fetchTraffic = () => {
+    let cancelled = false
+
+    const fetchTraffic = (recordHistory: boolean) => {
       void fetcher<Traffic & { nowTime: number }>({ url: '/traffic' })
         .then((res) => {
+          if (cancelled) return
+
           res.nowTime = Date.now()
           dispatch(trafficActions.updateConnector(res.connector))
           dispatch(trafficActions.updateInterface(res.interface))
@@ -39,6 +48,8 @@ const useTrafficUpdater = () => {
               dayjs.unix(res.startTime).toDate().getTime(),
             ),
           )
+
+          if (!recordHistory) return
 
           const aggregation: ConnectorTraffic = {
             outCurrentSpeed: 0,
@@ -74,14 +85,41 @@ const useTrafficUpdater = () => {
         .catch((err) => console.error(err))
     }
 
+    const fetchTrafficSpeed = () => {
+      void fetcher<TrafficSpeed>({ url: '/traffic/speed' })
+        .then((res) => {
+          if (cancelled) return
+
+          const now = Date.now()
+          dispatch(
+            trafficActions.setHistory({
+              down: buildTrafficHistoryPoints(
+                res.downloadSpeedHistory ?? [],
+                now,
+              ),
+              up: buildTrafficHistoryPoints(res.uploadSpeedHistory ?? [], now),
+            }),
+          )
+        })
+        .catch((err) => console.error(err))
+    }
+
+    if (isTrafficSpeedSupported) {
+      fetchTrafficSpeed()
+      fetchTraffic(false)
+    } else {
+      fetchTraffic(true)
+    }
+
     const intervalId = setInterval(() => {
-      if (isInForeground) {
-        fetchTraffic()
-      }
+      fetchTraffic(true)
     }, REFRESH_RATE)
 
-    return () => clearInterval(intervalId)
-  }, [dispatch, profile, isInForeground])
+    return () => {
+      cancelled = true
+      clearInterval(intervalId)
+    }
+  }, [dispatch, profile, isInForeground, isTrafficSpeedSupported])
 
   return undefined
 }

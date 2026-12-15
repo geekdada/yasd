@@ -30,6 +30,7 @@ Chart.register(
 const LineChart: React.FC = () => {
   const trafficHistory = useTrafficHistory()
   const chartRef = useRef<Chart<'line'> | null>(null)
+  const lastRevisionRef = useRef(trafficHistory.revision)
   const chartData = useRef<{
     up: DataPoint[]
     down: DataPoint[]
@@ -44,18 +45,34 @@ const LineChart: React.FC = () => {
   }, [])
 
   useEffect(() => {
-    set(
-      chartRef,
-      'current.config.options.scales.x.min',
-      trafficHistory.up[CHART_SIZE].x,
-    )
+    const minX = trafficHistory.up[CHART_SIZE]?.x
+    if (minX !== undefined) {
+      set(chartRef, 'current.config.options.scales.x.min', minX)
+    }
 
-    if (chartData.current.up.length === 0) {
+    if (
+      chartData.current.up.length === 0 ||
+      lastRevisionRef.current !== trafficHistory.revision
+    ) {
+      lastRevisionRef.current = trafficHistory.revision
       chartData.current.up = [...trafficHistory.up]
       chartData.current.down = [...trafficHistory.down]
+
+      const chart = chartRef.current
+      if (chart) {
+        chart.data.datasets[0].data = chartData.current.up
+        chart.data.datasets[1].data = chartData.current.down
+        chart.update('none')
+      }
     } else {
       chartData.current.up.unshift(trafficHistory.up[0])
       chartData.current.down.unshift(trafficHistory.down[0])
+      if (chartData.current.up.length > trafficHistory.up.length) {
+        chartData.current.up.pop()
+      }
+      if (chartData.current.down.length > trafficHistory.down.length) {
+        chartData.current.down.pop()
+      }
     }
   }, [trafficHistory])
 

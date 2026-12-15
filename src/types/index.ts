@@ -89,6 +89,13 @@ export interface Traffic {
   }
 }
 
+export interface TrafficSpeed {
+  in: number
+  out: number
+  downloadSpeedHistory: ReadonlyArray<number>
+  uploadSpeedHistory: ReadonlyArray<number>
+}
+
 export interface ConnectorTraffic {
   outCurrentSpeed: number
   in: number
