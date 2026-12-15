@@ -1,3 +1,10 @@
+## [3.4.1](https://github.com/geekdada/yasd/compare/v3.4.0...v3.4.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **version:** fall back to ios rules on tvos ([2925368](https://github.com/geekdada/yasd/commit/2925368e46d31df12925562c1800a4730e4271fd)), closes [#32](https://github.com/geekdada/yasd/issues/32)
+
 # [3.4.0](https://github.com/geekdada/yasd/compare/v3.3.1...v3.4.0) (2026-12-15)
 
 
