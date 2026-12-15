@@ -43,13 +43,13 @@ const Events: React.FC = () => {
                   <div className="text-xs text-gray-500  dark:text-white/70 mt-1 flex items-center gap-1">
                     <span>
                       {item.type === 2 && (
-                        <StatusChip size="sm" variant="error" />
+                        <StatusChip size="xs" variant="error" text="ERROR" />
                       )}
                       {item.type === 1 && (
-                        <StatusChip size="sm" variant="warn" />
+                        <StatusChip size="xs" variant="warn" text="WARN" />
                       )}
                       {item.type === 0 && (
-                        <StatusChip size="sm" variant="info" />
+                        <StatusChip size="xs" variant="info" text="INFO" />
                       )}
                     </span>
                     <span>{dayjs(item.date).format('L LTS')}</span>
