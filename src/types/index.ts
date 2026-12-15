@@ -210,6 +210,17 @@ export interface EvaluateResult {
   exception?: string
 }
 
+export interface DnsCacheRecord {
+  timeCost: number
+  path: string
+  data: ReadonlyArray<string>
+  domain: string
+  server: string
+  expiresTime: number
+  interface?: string
+  logs?: ReadonlyArray<string>
+}
+
 export interface DnsResult {
   local: ReadonlyArray<{
     data: string
@@ -218,14 +229,7 @@ export interface DnsResult {
     source: string | null
     server: string | null
   }>
-  dnsCache: ReadonlyArray<{
-    timeCost: number
-    path: string
-    data: ReadonlyArray<string>
-    domain: string
-    server: string
-    expiresTime: number
-  }>
+  dnsCache: ReadonlyArray<DnsCacheRecord>
 }
 
 export interface DeviceInfo {

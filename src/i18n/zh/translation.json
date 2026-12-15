@@ -164,11 +164,20 @@
     "static": "静态记录",
     "comment": "备注",
     "search_domain": "搜索域名",
+    "expired": "已过期",
     "view_ip_info": "查看 IP 信息",
     "ip_info": {
       "description": "每个解析地址的国家或地区、ASN 和所属组织。",
       "unsupported": "请将 Surge 升级至 iOS 5.23.0 或 Mac 6.10.0 及以上版本以查看 IP 信息。",
       "no_address": "该记录没有 IP 地址。"
+    },
+    "detail": {
+      "server": "服务器",
+      "time_cost": "查询耗时",
+      "expires_time": "过期时间",
+      "interface": "接口",
+      "addresses": "地址",
+      "logs": "日志"
     }
   },
   "devices": {

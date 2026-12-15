@@ -164,11 +164,20 @@
     "static": "Static",
     "comment": "Comment",
     "search_domain": "Search domain",
+    "expired": "Expired",
     "view_ip_info": "View IP information",
     "ip_info": {
       "description": "Country, ASN and organization of each resolved address.",
       "unsupported": "Upgrade Surge to iOS 5.23.0 or Mac 6.10.0 and later to view IP information.",
       "no_address": "This record has no IP address."
+    },
+    "detail": {
+      "server": "Server",
+      "time_cost": "Query Time",
+      "expires_time": "Expires",
+      "interface": "Interface",
+      "addresses": "Addresses",
+      "logs": "Logs"
     }
   },
   "devices": {
