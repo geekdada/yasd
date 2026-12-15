@@ -91,7 +91,6 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
         onInteractOutside={onHide}
         onEscapeKeyDown={onHide}
         className="w-80"
-        onOpenAutoFocus={(e) => e.preventDefault()}
       >
         <div className="grid gap-4">
           <div className="space-y-2">

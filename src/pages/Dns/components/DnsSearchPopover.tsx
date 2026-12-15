@@ -90,7 +90,6 @@ const DnsSearchPopover: React.FC<DnsSearchPopoverProps> = ({
         onInteractOutside={onHide}
         onEscapeKeyDown={onHide}
         className="w-72"
-        onOpenAutoFocus={(e) => e.preventDefault()}
       >
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
