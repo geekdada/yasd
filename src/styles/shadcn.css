@@ -41,34 +41,34 @@
 
 /* Raised to beat Arc's :root[data-theme='dark'] so the app palette wins. */
 :root.dark {
-  --background: hsl(0 0% 3.9%);
-  --foreground: hsl(0 0% 98%);
+  --background: hsl(0 0% 5%);
+  --foreground: hsl(0 0% 96%);
 
-  --muted: hsl(0 0% 14.9%);
-  --muted-foreground: hsl(0 0% 63.9%);
+  --muted: hsl(0 0% 13%);
+  --muted-foreground: hsl(0 0% 64%);
 
-  --popover: hsl(0 0% 3.9%);
-  --popover-foreground: hsl(0 0% 98%);
+  --popover: hsl(0 0% 11%);
+  --popover-foreground: hsl(0 0% 96%);
 
-  --card: hsl(0 0% 3.9%);
-  --card-foreground: hsl(0 0% 98%);
+  --card: hsl(0 0% 9%);
+  --card-foreground: hsl(0 0% 96%);
 
-  --border: hsl(0 0% 14.9%);
-  --input: hsl(0 0% 14.9%);
+  --border: hsl(0 0% 100% / 12%);
+  --input: hsl(0 0% 100% / 18%);
 
   --primary: hsl(0 0% 98%);
   --primary-foreground: hsl(0 0% 9%);
 
-  --secondary: hsl(0 0% 14.9%);
-  --secondary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(0 0% 18%);
+  --secondary-foreground: hsl(0 0% 96%);
 
-  --shadcn-accent: hsl(0 0% 14.9%);
-  --shadcn-accent-foreground: hsl(0 0% 98%);
+  --shadcn-accent: hsl(0 0% 20%);
+  --shadcn-accent-foreground: hsl(0 0% 96%);
 
-  --destructive: hsl(0 62.8% 30.6%);
+  --destructive: hsl(0 62.8% 45%);
   --destructive-foreground: hsl(0 85.7% 97.3%);
 
-  --ring: hsl(0 0% 14.9%);
+  --ring: hsl(0 0% 45%);
 }
 
 @theme inline {

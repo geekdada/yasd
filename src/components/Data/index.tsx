@@ -26,7 +26,7 @@ export const DataGroup: React.FC<{
         </div>
       )}
 
-      <div className="divide-y divide-gray-200 dark:divide-black/20 border bg-muted rounded-xl overflow-hidden">
+      <div className="divide-y divide-border border bg-muted rounded-xl overflow-hidden">
         {props.children}
       </div>
     </div>

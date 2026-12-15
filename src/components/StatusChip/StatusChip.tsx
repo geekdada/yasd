@@ -6,9 +6,10 @@ import { cn } from '@/utils/shadcn'
 const chipVariants = cva('inline-block font-medium ring-1 ring-inset', {
   variants: {
     variant: {
-      info: 'text-green-700 bg-green-50 ring-green-600/20',
-      error: 'text-red-700 bg-red-50 ring-red-600/10',
-      warn: 'text-yellow-600 bg-yellow-50 ring-yellow-500/10',
+      info: 'text-green-700 bg-green-50 ring-green-600/20 dark:text-green-300 dark:bg-green-500/15 dark:ring-green-400/25',
+      error:
+        'text-red-700 bg-red-50 ring-red-600/10 dark:text-red-300 dark:bg-red-500/15 dark:ring-red-400/25',
+      warn: 'text-yellow-600 bg-yellow-50 ring-yellow-500/10 dark:text-amber-300 dark:bg-amber-500/15 dark:ring-amber-400/25',
     },
     size: {
       default: 'text-sm rounded-md py-1 px-2',
