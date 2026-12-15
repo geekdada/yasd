@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import useSWR, { mutate } from 'swr'
@@ -7,32 +7,62 @@ import { DataGroup } from '@/components/Data'
 import FilterTabs from '@/components/FilterTabs'
 import { ListFullHeightCell } from '@/components/ListCell'
 import PageTitle from '@/components/PageTitle'
-import { Switch } from '@/components/ui/switch'
 import { Modules } from '@/types'
 import fetcher from '@/utils/fetcher'
 import withProfile from '@/utils/with-profile'
+
+import ModuleDetailDialog from './components/ModuleDetailDialog'
+import ModuleRow from './components/ModuleRow'
+import { groupModulesByCategory, normalizeModules } from './normalizeModules'
 
 type Filter = 'all' | 'enabled'
 
 const ComponentBase: React.FC = () => {
   const { t } = useTranslation()
   const { data: modules, isLoading } = useSWR<Modules>('/modules', fetcher)
-  const [isModuleLoading, setIsModuleLoading] = useState(false)
+  const [pendingModules, setPendingModules] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  )
   const [filter, setFilter] = useState<Filter>('all')
-  const hasModules = !!modules?.available.length
+  const [selectedModuleName, setSelectedModuleName] = useState<string | null>(
+    null,
+  )
+  const [isDetailOpen, setIsDetailOpen] = useState(false)
 
-  const isChecked = (name: string): boolean => {
-    return modules?.enabled.includes(name) === true
-  }
+  const openDetail = useCallback((name: string) => {
+    setSelectedModuleName(name)
+    setIsDetailOpen(true)
+  }, [])
 
-  const visibleModules =
-    filter === 'all'
-      ? (modules?.available ?? [])
-      : (modules?.available.filter(isChecked) ?? [])
+  const allModules = useMemo(() => normalizeModules(modules), [modules])
+  const selectedModule = useMemo(
+    () => allModules.find((mod) => mod.name === selectedModuleName) ?? null,
+    [allModules, selectedModuleName],
+  )
+  const hasModules = allModules.length > 0
+
+  const visibleModules = useMemo(
+    () =>
+      filter === 'all' ? allModules : allModules.filter((mod) => mod.enabled),
+    [allModules, filter],
+  )
+
+  const hasCategories = useMemo(
+    () => visibleModules.some((mod) => mod.category !== null),
+    [visibleModules],
+  )
+
+  const groups = useMemo(
+    () =>
+      hasCategories
+        ? groupModulesByCategory(visibleModules)
+        : [{ category: null, modules: visibleModules }],
+    [hasCategories, visibleModules],
+  )
 
   const toggle = useCallback(
     (name: string, newVal: boolean) => {
-      setIsModuleLoading(true)
+      setPendingModules((prev) => new Set(prev).add(name))
 
       fetcher({
         url: '/modules',
@@ -50,10 +80,14 @@ const ComponentBase: React.FC = () => {
           console.error(err)
         })
         .finally(() => {
-          setIsModuleLoading(false)
+          setPendingModules((prev) => {
+            const next = new Set(prev)
+            next.delete(name)
+            return next
+          })
         })
     },
-    [setIsModuleLoading, t],
+    [t],
   )
 
   if (isLoading || !hasModules) {
@@ -86,23 +120,38 @@ const ComponentBase: React.FC = () => {
             {t('modules.none_enabled')}
           </div>
         ) : (
-          <DataGroup>
-            {visibleModules.map((mod) => (
-              <label
-                key={mod}
-                className="flex cursor-pointer items-center justify-between gap-3 px-3 py-3 @md:px-5"
-              >
-                <div className="truncate text-sm leading-normal">{mod}</div>
-                <Switch
-                  disabled={isModuleLoading}
-                  checked={isChecked(mod)}
-                  onCheckedChange={(checked) => toggle(mod, checked)}
+          groups.map((group) => (
+            <DataGroup
+              key={group.category ?? ''}
+              title={
+                hasCategories
+                  ? (group.category ?? t('modules.category_other'))
+                  : undefined
+              }
+            >
+              {group.modules.map((mod) => (
+                <ModuleRow
+                  key={mod.name}
+                  module={mod}
+                  disabled={pendingModules.has(mod.name)}
+                  onSelect={openDetail}
+                  onToggle={toggle}
                 />
-              </label>
-            ))}
-          </DataGroup>
+              ))}
+            </DataGroup>
+          ))
         )}
       </div>
+
+      <ModuleDetailDialog
+        module={selectedModule}
+        open={isDetailOpen}
+        onOpenChange={setIsDetailOpen}
+        disabled={
+          selectedModule ? pendingModules.has(selectedModule.name) : false
+        }
+        onToggle={toggle}
+      />
     </>
   )
 }

@@ -201,7 +201,21 @@
     "empty_list": "暂无模块",
     "filter_all": "所有模块",
     "filter_enabled": "已启用的模块",
-    "none_enabled": "没有启用的模块。"
+    "none_enabled": "没有启用的模块。",
+    "type_internal": "内置",
+    "type_local": "本地",
+    "type_installed": "已安装",
+    "category_other": "其他",
+    "detail": {
+      "enabled": "启用",
+      "description": "描述",
+      "type": "类型",
+      "path": "路径",
+      "sections": "配置段",
+      "content": "内容",
+      "unsupported": "查看模块内容需要 Surge iOS 6.0.0 或 Mac 6.11.0 及以上版本。",
+      "load_failed": "加载模块内容失败。"
+    }
   },
   "external_resources": {
     "empty_list": "没有外部资源",

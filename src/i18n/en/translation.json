@@ -201,7 +201,21 @@
     "empty_list": "No Module",
     "filter_all": "All",
     "filter_enabled": "Enabled",
-    "none_enabled": "No module is enabled."
+    "none_enabled": "No module is enabled.",
+    "type_internal": "Internal",
+    "type_local": "Local",
+    "type_installed": "Installed",
+    "category_other": "Other",
+    "detail": {
+      "enabled": "Enabled",
+      "description": "Description",
+      "type": "Type",
+      "path": "Path",
+      "sections": "Sections",
+      "content": "Content",
+      "unsupported": "Viewing module content requires Surge iOS 6.0.0 or Mac 6.11.0 and later.",
+      "load_failed": "Failed to load module content."
+    }
   },
   "external_resources": {
     "empty_list": "No External Resource",
