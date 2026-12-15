@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RefreshCw } from 'lucide-react'
-import { AspectRatio } from 'radix-ui'
 
 import { Accordion } from '@/components/arc/accordion/accordion'
 import { Button } from '@/components/ui/button'
 
 const IP_CHECK_URL = 'https://ip.skk.moe/simple'
-const IP_CHECK_ASPECT_RATIO = 375.46 / 235.88
 
 // The Arc accordion styles are unlayered CSS modules, so these overrides need `!` to beat them.
 // They line the row up with the other DataGroup rows.
@@ -15,7 +13,7 @@ const accordionOverrides = [
   '[&_[data-orientation]]:border-0!',
   '[&_h3>button]:min-h-0! [&_h3>button]:px-3! [&_h3>button]:py-3! @md:[&_h3>button]:px-5! @md:[&_h3>button]:py-4!',
   '[&_h3>button]:font-bold! lg:[&_h3>button]:text-base!',
-  '[&_[role=region]>div]:p-2! @md:[&_[role=region]>div]:p-4!',
+  '[&_[role=region]>div]:px-2! [&_[role=region]>div]:pb-2! [&_[role=region]>div]:pt-0! @md:[&_[role=region]>div]:px-4! @md:[&_[role=region]>div]:pb-4! @md:[&_[role=region]>div]:pt-0!',
 ].join(' ')
 
 type IpCheckProps = {
@@ -32,16 +30,16 @@ export default function IpCheck({ mode }: IpCheckProps) {
 
   const frame = hasOpened && (
     <div className="space-y-2">
-      <AspectRatio.Root ratio={IP_CHECK_ASPECT_RATIO}>
+      <div className="@container">
         <iframe
           key={`${mode}-${reloadCount}`}
           src={IP_CHECK_URL}
           title={t('outbound.ip_check')}
-          className="block size-full border-0"
+          className="block h-[235.88px] w-full rounded-md border-0 dark:invert-[0.87] dark:hue-rotate-180 @min-[641px]:h-[147.98px]"
           sandbox="allow-scripts allow-same-origin allow-popups"
           referrerPolicy="no-referrer"
         />
-      </AspectRatio.Root>
+      </div>
       <div className="flex justify-end">
         <Button
           variant="outline"
