@@ -76,11 +76,11 @@ const PolicyCard = React.memo<PolicyCardProps>(
           </div>
         </div>
 
-        <div className="flex min-h-6">
+        <div className="flex min-h-6 items-center">
           {latency && latency.latency > 0 && (
             <StatusChip
               className="truncate"
-              size="sm"
+              size="xs"
               variant={latencyResultStyle(latency.latency)}
               text={latency.latency + 'ms'}
             />
@@ -88,7 +88,7 @@ const PolicyCard = React.memo<PolicyCardProps>(
           {!typeDescription.includes('REJECT') && latency?.latency === -1 && (
             <StatusChip
               className="truncate"
-              size="sm"
+              size="xs"
               variant="error"
               text={latency.error || 'Error'}
             />
